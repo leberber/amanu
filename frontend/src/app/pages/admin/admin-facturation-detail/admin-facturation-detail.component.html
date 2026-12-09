@@ -226,8 +226,8 @@
                   <p-tag value="Requis" severity="danger" [rounded]="true" styleClass="text-xs ml-auto" />
                 } @else {
                   <span class="text-xs ml-auto flex align-items-center gap-1 cursor-pointer"
-                        [class.text-primary]="fiscal.rc || fiscal.na || fiscal.nif || fiscal.nis"
-                        [class.text-orange-400]="!(fiscal.rc || fiscal.na || fiscal.nif || fiscal.nis)"
+                        [class.text-primary]="fiscal.rc || fiscal.na || fiscal.nif || fiscal.nis || fiscal.nin"
+                        [class.text-orange-400]="!(fiscal.rc || fiscal.na || fiscal.nif || fiscal.nis || fiscal.nin)"
                         (click)="clientInfoPopover.toggle($event)">
                     Infos fiscales
                     <i class="pi pi-chevron-down" style="font-size:.55rem"></i>
@@ -304,7 +304,7 @@
 
             <p-popover #clientInfoPopover>
               <div class="flex flex-column gap-1 p-1" style="min-width:200px">
-                @if (fiscal.rc || fiscal.na || fiscal.nif || fiscal.nis) {
+                @if (fiscal.rc || fiscal.na || fiscal.nif || fiscal.nis || fiscal.nin) {
                   <div class="flex flex-column gap-1">
                     @if (fiscal.rc) {
                       <div class="flex justify-content-between gap-3">
@@ -328,6 +328,12 @@
                       <div class="flex justify-content-between gap-3">
                         <span class="text-xs text-400">NIS</span>
                         <span class="text-xs text-700 font-medium">{{ fiscal.nis }}</span>
+                      </div>
+                    }
+                    @if (fiscal.nin) {
+                      <div class="flex justify-content-between gap-3">
+                        <span class="text-xs text-400">NIN</span>
+                        <span class="text-xs text-700 font-medium">{{ fiscal.nin }}</span>
                       </div>
                     }
                   </div>

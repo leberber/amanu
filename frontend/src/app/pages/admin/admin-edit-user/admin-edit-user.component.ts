@@ -115,6 +115,7 @@ export class AdminEditUserComponent implements OnInit {
       fiscal_na: [''],
       fiscal_nif: [''],
       fiscal_nis: [''],
+      fiscal_nin: [''],
       fiscal_montant_declare: [null as number | null],
       wilaya: [''],
       daira: [''],
@@ -202,6 +203,7 @@ export class AdminEditUserComponent implements OnInit {
           fiscal_na: user.fiscal_info?.na || '',
           fiscal_nif: user.fiscal_info?.nif || '',
           fiscal_nis: user.fiscal_info?.nis || '',
+          fiscal_nin: user.fiscal_info?.nin || '',
           fiscal_montant_declare: user.fiscal_info?.montant_declare ?? null,
           wilaya: matchAlgeriaWilaya(user.wilaya || ''),
           daira: user.daira || '',
@@ -279,6 +281,7 @@ export class AdminEditUserComponent implements OnInit {
       na: formValues.fiscal_na || undefined,
       nif: formValues.fiscal_nif || undefined,
       nis: formValues.fiscal_nis || undefined,
+      nin: formValues.fiscal_nin || undefined,
       montant_declare: formValues.fiscal_montant_declare ?? undefined,
     };
     const hasFiscal = Object.values(fiscalInfo).some(v => v !== undefined);

@@ -49,6 +49,7 @@ interface FiscalInfo {
   na: string;
   nif: string;
   nis: string;
+  nin: string;
   montant_declare?: number;
 }
 
@@ -232,7 +233,7 @@ export class AdminFacturationDetailComponent implements OnInit {
   private static readonly DRAFT_KEY = 'facturation_new_draft';
 
   private static emptyFiscal(): FiscalInfo {
-    return { raison_sociale: '', rc: '', na: '', nif: '', nis: '', montant_declare: undefined };
+    return { raison_sociale: '', rc: '', na: '', nif: '', nis: '', nin: '', montant_declare: undefined };
   }
 
   ngOnInit(): void {
@@ -458,6 +459,7 @@ export class AdminFacturationDetailComponent implements OnInit {
       na: client.fiscal_info?.na ?? '',
       nif: client.fiscal_info?.nif ?? '',
       nis: client.fiscal_info?.nis ?? '',
+      nin: client.fiscal_info?.nin ?? '',
       montant_declare: client.fiscal_info?.montant_declare,
     };
   }
@@ -575,6 +577,7 @@ export class AdminFacturationDetailComponent implements OnInit {
       na: this.fiscal.na || undefined,
       nif: this.fiscal.nif || undefined,
       nis: this.fiscal.nis || undefined,
+      nin: this.fiscal.nin || undefined,
       montant_declare: this.fiscal.montant_declare,
     };
 
@@ -671,6 +674,7 @@ export class AdminFacturationDetailComponent implements OnInit {
                 na: bdl.client_na,
                 nif: bdl.client_nif,
                 nis: bdl.client_nis,
+                nin: bdl.client_nin,
               }
             };
             this.fiscal = this.fiscalFromClient(this.selectedClient);

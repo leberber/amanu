@@ -102,7 +102,7 @@ export class AccountingComponent implements OnInit {
   // ── Fiscal info dialog ────────────────────────────────────────────────────
   showFiscalDialog = signal(false);
   savingFiscal = signal(false);
-  fiscalForm = { rc: '', na: '', nif: '', nis: '', montant_declare: null as number | null, marge_subv: 8 as number };
+  fiscalForm = { rc: '', na: '', nif: '', nis: '', nin: '', montant_declare: null as number | null, marge_subv: 8 as number };
 
   get selectedClient(): FacturationClient | null {
     const id = this.selectedClientId();
@@ -470,6 +470,7 @@ export class AccountingComponent implements OnInit {
       na: client.fiscal_info?.na ?? '',
       nif: client.fiscal_info?.nif ?? '',
       nis: client.fiscal_info?.nis ?? '',
+      nin: client.fiscal_info?.nin ?? '',
       montant_declare: client.fiscal_info?.montant_declare ?? null,
       marge_subv: client.fiscal_info?.marge_subv ?? 8,
     };
@@ -681,6 +682,7 @@ export class AccountingComponent implements OnInit {
       na: this.fiscalForm.na || undefined,
       nif: this.fiscalForm.nif || undefined,
       nis: this.fiscalForm.nis || undefined,
+      nin: this.fiscalForm.nin || undefined,
       montant_declare: this.fiscalForm.montant_declare ?? undefined,
       marge_subv: this.fiscalForm.marge_subv,
     };

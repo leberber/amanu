@@ -32,6 +32,7 @@ export interface FacturationClient {
     na?: string;
     nif?: string;
     nis?: string;
+    nin?: string;
     montant_declare?: number;
     marge_subv?: number;
   };
@@ -85,7 +86,7 @@ export interface FacturationItemCreate {
 export interface FacturationCreate {
   client_id: number;
   document_type: 'facture' | 'bon_de_livraison';
-  fiscal_info?: { raison_sociale?: string; rc?: string; na?: string; nif?: string; nis?: string; montant_declare?: number };
+  fiscal_info?: { raison_sociale?: string; rc?: string; na?: string; nif?: string; nis?: string; nin?: string; montant_declare?: number };
   payment_mode: string;
   remise: number;
   timbre: number;
@@ -137,6 +138,7 @@ export interface Facturation {
   client_na?: string;
   client_nif?: string;
   client_nis?: string;
+  client_nin?: string;
   payment_mode: string;
   total_ht: number;
   total_tva: number;

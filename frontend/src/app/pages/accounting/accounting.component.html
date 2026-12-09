@@ -708,6 +708,10 @@
           </div>
         </div>
         <div>
+          <label class="text-xs text-500 font-medium block mb-1">NIN</label>
+          <input pInputText [(ngModel)]="fiscalForm.nin" placeholder="N° Identification Nationale" class="w-full" />
+        </div>
+        <div>
           <label class="text-xs text-500 font-medium block mb-1">Montant déclaré (DA)</label>
           <p-inputNumber [(ngModel)]="fiscalForm.montant_declare"
             placeholder="Montant déclaré aux impôts"

@@ -153,6 +153,17 @@ export class FacturationPdfService {
     const exoLine = montantExo > 0
       ? `<div class="summary-row dimmed"><span>MONTANT EXONÉRÉ</span><strong>${this.money(montantExo)}</strong></div>` : '';
 
+    // TVA broken down per rate (9%, 19%, …), computed over all items like the backend total_tva
+    const tvaByRate = new Map<number, number>();
+    for (const i of facture.items.filter(i => i.tva_rate > 0)) {
+      tvaByRate.set(i.tva_rate, (tvaByRate.get(i.tva_rate) ?? 0) + Math.round((i.total_ttc - i.total_ht) * 100) / 100);
+    }
+    const tvaLines = tvaByRate.size > 0
+      ? [...tvaByRate.entries()].sort(([a], [b]) => a - b)
+          .map(([rate, amount]) => `<div class="summary-row tva-row"><span>TVA ${rate}%</span><strong>${this.money(amount)}</strong></div>`)
+          .join('')
+      : `<div class="summary-row tva-row"><span>TVA</span><strong>${this.money(facture.total_tva)}</strong></div>`;
+
     const invoiceStyle = fixedPage1
       ? 'style="height:297mm;display:flex;flex-direction:column;overflow:hidden;padding-bottom:20px;"'
       : '';
@@ -370,6 +381,7 @@ export class FacturationPdfService {
         facture.client_na  ? 'N.A : '   + facture.client_na  : '',
         facture.client_nif ? 'N.I.F : ' + facture.client_nif : '',
         facture.client_nis ? 'N.I.S : ' + facture.client_nis : '',
+        facture.client_nin ? 'N.I.N : ' + facture.client_nin : '',
       ].filter(Boolean).join('<br>')}</p>
     </div>
   </div>
@@ -408,7 +420,7 @@ export class FacturationPdfService {
       <div class="summary-row"><span>TOTAL HT</span><strong>${this.money(facture.total_ht)}</strong></div>
       ${imposeLine}${exoLine}
       ${remiseLine}
-      <div class="summary-row tva-row"><span>TVA</span><strong>${this.money(facture.total_tva)}</strong></div>
+      ${tvaLines}
       ${timbreLine}
       <div class="total"><span>TOTAL TTC</span><span>${this.money(facture.total_ttc)}</span></div>
     </div>
@@ -779,6 +791,7 @@ export class FacturationPdfService {
     const logoHtml = logoDataUrl ? `<img src="${logoDataUrl}" style="height:36px;width:auto;display:block;" alt="Logo" />` : '';
     const nif  = client.fiscal_info?.nif  ? `<p class="card-text">NIF : ${client.fiscal_info.nif}</p>` : '';
     const rc   = client.fiscal_info?.rc   ? `<p class="card-text">RC : ${client.fiscal_info.rc}</p>` : '';
+    const nin  = client.fiscal_info?.nin  ? `<p class="card-text">NIN : ${client.fiscal_info.nin}</p>` : '';
     const addr = client.address ? `<p class="card-text">${client.address}</p>` : '';
 
     return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"/>
@@ -899,7 +912,7 @@ export class FacturationPdfService {
       <div class="dots">${dots}</div>
       <p class="card-title">Client</p>
       <p class="card-name">${client.full_name}${client.store_name ? ' — ' + client.store_name : ''}</p>
-      ${addr}${nif}${rc}
+      ${addr}${nif}${rc}${nin}
     </div>
   </div>
   <table>

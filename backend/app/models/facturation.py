@@ -192,6 +192,7 @@ class FacturationResponse(BaseModel):
     client_na: Optional[str]
     client_nif: Optional[str]
     client_nis: Optional[str]
+    client_nin: Optional[str] = None  # read live from the client's fiscal_info (no column)
     payment_mode: str
     total_ht: float
     total_tva: float
@@ -232,4 +233,4 @@ class FacturationClientView(BaseModel):
     full_name: str
     store_name: Optional[str]
     address: Optional[str]
-    fiscal_info: Optional[Dict[str, Any]] = None  # {raison_sociale, rc, na, nif, nis}
+    fiscal_info: Optional[Dict[str, Any]] = None  # {raison_sociale, rc, na, nif, nis, nin}

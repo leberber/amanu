@@ -6,6 +6,7 @@ from typing import List, Optional
 from pydantic import BaseModel as PydanticBaseModel
 from pydantic import BaseModel
 import httpx
+from sqlalchemy.orm import object_session
 
 from app.database import get_session
 from app.core.security import get_current_user
@@ -120,6 +121,13 @@ def facturation_to_response(
             linked = session.get(Facturation, f.converted_to_facture_id)
             if linked:
                 converted_to_facture_reference = linked.reference
+    # NIN has no column on facturations: read it from the client's fiscal_info JSON
+    client_nin = None
+    db = session or object_session(f)
+    if f.client_id and db:
+        client = db.get(User, f.client_id)
+        if client and client.fiscal_info:
+            client_nin = client.fiscal_info.get("nin")
     return FacturationResponse(
         id=f.id,
         reference=f.reference,
@@ -134,6 +142,7 @@ def facturation_to_response(
         client_na=f.client_na,
         client_nif=f.client_nif,
         client_nis=f.client_nis,
+        client_nin=client_nin,
         payment_mode=f.payment_mode,
         total_ht=f.total_ht,
         total_tva=f.total_tva,
@@ -233,6 +242,7 @@ class FiscalInfoUpdate(PydanticBaseModel):
     na: Optional[str] = None
     nif: Optional[str] = None
     nis: Optional[str] = None
+    nin: Optional[str] = None
     montant_declare: Optional[float] = None
 
 

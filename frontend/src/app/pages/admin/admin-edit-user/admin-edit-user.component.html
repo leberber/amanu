@@ -393,6 +393,16 @@
                         </div>
                       </div>
                     </div>
+                    <!-- NIN -->
+                    <div class="form-field">
+                      <div class="field-box" [class.filled]="userForm.get('fiscal_nin')?.value">
+                        <div class="field-box__icon field-box__icon--primary"><i class="pi pi-user"></i></div>
+                        <div class="field-box__content">
+                          <label>NIN</label>
+                          <input pInputText type="text" formControlName="fiscal_nin" placeholder="N° Identification Nationale">
+                        </div>
+                      </div>
+                    </div>
                     <!-- Montant déclaré -->
                     <div class="form-field">
                       <div class="field-box" [class.filled]="userForm.get('fiscal_montant_declare')?.value">
